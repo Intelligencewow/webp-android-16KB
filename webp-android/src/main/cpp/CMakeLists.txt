@@ -5,6 +5,12 @@ project(webp-android)
 add_compile_options(-Oz)
 set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 
+# Force 16 KB ELF segment alignment for every shared library produced by this
+# build, including the ones defined inside the libwebp subdirectory (e.g.
+# libsharpyuv.so). Required for devices with 16 KB memory pages; older NDKs
+# (pre r28) default to 4 KB alignment unless told otherwise.
+add_link_options("-Wl,-z,max-page-size=16384")
+
 set(BUILD_SHARED_LIBS ON)
 set(WEBP_BUILD_LIBWEBPMUX ON)
 set(WEBP_BUILD_ANIM_UTILS OFF)
